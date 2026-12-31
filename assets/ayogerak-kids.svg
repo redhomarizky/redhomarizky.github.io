@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="AYO GERAK! BillBot Kids">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="52%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#skyBg)"/>
+  <rect width="640" height="360" fill="url(#sunGlow)"/>
+
+  <!-- Rainbow arcs -->
+  <g fill="none" stroke-linecap="round" opacity="0.45">
+    <path d="M70 330 A250 230 0 0 1 570 330" stroke="#FF4D8D" stroke-width="14"/>
+    <path d="M96 330 A224 204 0 0 1 544 330" stroke="#FFB800" stroke-width="14"/>
+    <path d="M122 330 A198 178 0 0 1 518 330" stroke="#22C55E" stroke-width="14"/>
+  </g>
+
+  <!-- Playful floating stars -->
+  <polygon fill="#FFB800" points="92,62 98,76 112,82 98,88 92,102 86,88 72,82 86,76"/>
+  <polygon fill="#FF4D8D" points="548,68 554,82 568,88 554,94 548,108 542,94 528,88 542,82"/>
+  <circle cx="136" cy="148" r="7" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="510" cy="158" r="8" fill="#FFB800" opacity="0.85"/>
+
+  <!-- Billy Robot Mascot (Center) -->
+  <g transform="translate(320, 152)">
+    <line x1="0" y1="-68" x2="0" y2="-48" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="0" cy="-74" r="9" fill="#2CE8FF" stroke="#FFFFFF" stroke-width="3.5"/>
+    <rect x="-56" y="-48" width="112" height="80" rx="28" fill="#FFFFFF" stroke="#0284C7" stroke-width="5"/>
+    <rect x="-36" y="-42" width="72" height="13" rx="6.5" fill="#FFB800"/>
+    <rect x="-42" y="-22" width="84" height="44" rx="16" fill="#0E1B38"/>
+    <circle cx="-18" cy="-4" r="7.5" fill="#2CE8FF"/>
+    <circle cx="18" cy="-4" r="7.5" fill="#2CE8FF"/>
+    <circle cx="-30" cy="8" r="5" fill="#FF4D8D" opacity="0.75"/>
+    <circle cx="30" cy="8" r="5" fill="#FF4D8D" opacity="0.75"/>
+    <path d="M-11 8 Q0 20 11 8" fill="none" stroke="#2CE8FF" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-30" y="36" width="60" height="40" rx="18" fill="#00B4FF" stroke="#FFFFFF" stroke-width="4"/>
+    <circle cx="0" cy="56" r="8" fill="#FFB800"/>
+    <path d="M-32 46 Q-62 32 -70 10" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+    <path d="M32 46 Q62 32 70 10" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title Pill -->
+  <rect x="130" y="254" width="380" height="72" rx="20" fill="#FFFFFF" fill-opacity="0.95"/>
+  <text x="320" y="294" text-anchor="middle" font-family="Arial Rounded MT Bold, Nunito, sans-serif" font-weight="900" font-size="32" fill="#142850">AYO GERAK!</text>
+  <text x="320" y="315" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="13" fill="#FF4D8D" letter-spacing="1.8">BILLBOT KIDS · SENAM &amp; LAGU ANAK</text>
+</svg>
