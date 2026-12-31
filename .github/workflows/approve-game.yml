@@ -1,0 +1,87 @@
+name: Approve & Publish Game
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  approve-game:
+    if: >-
+      (github.event_name == 'issues' && github.event.label.name == 'approved' && github.actor == 'redhomarizky') ||
+      (github.event_name == 'issue_comment' && github.event.comment.user.login == 'redhomarizky' && startsWith(github.event.comment.body, '/approve'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Parse issue and update games.json
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const body = process.env.ISSUE_BODY || "";
+            const pick = (key) => {
+              const m = body.match(new RegExp("^" + key + ":\\s*(.+)$", "im"));
+              return m ? m[1].trim() : "";
+            };
+            const title = pick("Judul");
+            const url = pick("Link");
+            const image = pick("Gambar");
+
+            if (!title || !url || !image) {
+              console.error("Missing required fields (Judul / Link / Gambar).");
+              process.exit(1);
+            }
+            if (!/^(https?:\/\/|\/)/i.test(url) || !/^https?:\/\//i.test(image)) {
+              console.error("Invalid URL scheme.");
+              process.exit(1);
+            }
+
+            const games = JSON.parse(fs.readFileSync("games.json", "utf8"));
+            if (!games.some((g) => g.url === url)) {
+              games.push({
+                id: "game-" + process.env.ISSUE_NUMBER,
+                title: title.slice(0, 60),
+                url,
+                image,
+                badge: "VERIFIED · KOMUNITAS"
+              });
+              fs.writeFileSync("games.json", JSON.stringify(games, null, 2) + "\n");
+            }
+          '
+
+      - name: Commit and push updated games.json
+        run: |
+          git config user.name "klikdanmain-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add games.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Approve game from issue #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Confirm and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: 'Disetujui oleh admin! Game sudah ditambahkan ke `games.json` dan akan tayang di https://klikdanmain.online/ dalam ~30 detik.'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
