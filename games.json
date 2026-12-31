@@ -5,5 +5,12 @@
     "url": "/ayokonser/",
     "image": "./assets/ayokonser-motion.svg",
     "badge": "LIVE · MULTIPLAYER"
+  },
+  {
+    "id": "ayogerak",
+    "title": "AYO GERAK! — BILLBOT KIDS",
+    "url": "/ayogerak/",
+    "image": "./assets/ayogerak-kids.svg",
+    "badge": "ANAK · KAMERA GERAK"
   }
 ]
