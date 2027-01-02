@@ -1,596 +1,129 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="id" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KLIKDANMAIN.ONLINE — Web Game Interaktif</title>
-  <meta name="description" content="Portal web game interaktif gratis langsung dari browser tanpa install. Main sekarang atau ajukan game buatanmu!">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #070a17;
-      --panel: rgba(16, 22, 49, 0.88);
-      --cyan: #2ce8ff;
-      --magenta: #ff2d8b;
-      --purple: #a855f7;
-      --lime: #4cff72;
-      --gold: #ffb800;
-      --text: #eef3ff;
-      --muted: #9fb0d8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-block-size: 100dvh;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 18% 15%, rgba(168, 85, 247, 0.24), transparent 44%),
-        radial-gradient(circle at 82% 85%, rgba(44, 232, 255, 0.18), transparent 45%),
-        var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 2rem 1rem 2.5rem;
-    }
-    main {
-      inline-size: min(920px, 100%);
-      display: flex;
-      flex-direction: column;
-      gap: 1.35rem;
-    }
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .kicker {
-      margin: 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      color: var(--cyan);
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 0.22rem 0 0;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-style: italic;
-      font-weight: 900;
-      font-size: clamp(2.1rem, 6vw, 3.2rem);
-      letter-spacing: 0.04em;
-      line-height: 1;
-    }
-    h1 span { color: var(--magenta); }
-    .sub {
-      margin: 0.4rem 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1rem;
-    }
-    .game-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--panel);
-      border: 1.5px solid rgba(44, 232, 255, 0.34);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
-      text-decoration: none;
-      color: inherit;
-      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-    }
-    .game-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--cyan);
-      box-shadow: 0 22px 52px rgba(44, 232, 255, 0.2);
-    }
-    .card-thumb-wrap {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #171d45, #251548);
-      overflow: hidden;
-    }
-    .card-thumb {
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .card-body {
-      padding: 0.95rem 1rem 1.05rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      flex: 1 1 auto;
-    }
-    .badge {
-      align-self: flex-start;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      padding: 0.16rem 0.46rem;
-      border-radius: 4px;
-      background: rgba(255, 45, 139, 0.22);
-      color: #ff8bc0;
-    }
-    .badge-verified {
-      background: rgba(76, 255, 114, 0.16);
-      color: var(--lime);
-    }
-    .game-title {
-      margin: 0;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-style: italic;
-      font-weight: 900;
-      font-size: 1.55rem;
-      line-height: 1.08;
-      letter-spacing: 0.03em;
-    }
-    .game-url-hint {
-      margin: 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .card-foot {
-      margin-block-start: auto;
-      padding-block-start: 0.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.62rem 1.15rem;
-      border: 0;
-      border-radius: 8px;
-      background: linear-gradient(95deg, var(--magenta), var(--purple), var(--cyan));
-      color: #ffffff;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-style: italic;
-      font-weight: 900;
-      font-size: 1.05rem;
-      letter-spacing: 0.07em;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .cta-outline {
-      background: rgba(44, 232, 255, 0.12);
-      border: 1.5px solid rgba(44, 232, 255, 0.65);
-    }
-    .add-slot-card {
-      border-style: dashed;
-      border-color: rgba(168, 85, 247, 0.6);
-      background: linear-gradient(150deg, rgba(168, 85, 247, 0.14), rgba(44, 232, 255, 0.06), rgba(16, 22, 49, 0.78));
-      cursor: pointer;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 1.8rem 1.25rem;
-      gap: 0.65rem;
-      min-block-size: 245px;
-      font: inherit;
-    }
-    .add-slot-card:hover {
-      border-color: var(--magenta);
-      box-shadow: 0 20px 50px rgba(255, 45, 139, 0.2);
-    }
-    .add-plus {
-      inline-size: 52px;
-      block-size: 52px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: var(--cyan);
-      background: rgba(44, 232, 255, 0.12);
-      border: 1.5px solid rgba(44, 232, 255, 0.5);
-    }
-    .add-slot-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.4;
-      max-inline-size: 28ch;
-    }
-    dialog {
-      inline-size: min(470px, calc(100% - 1.5rem));
-      padding: 1.3rem;
-      border-radius: 14px;
-      border: 1.5px solid rgba(44, 232, 255, 0.48);
-      background: #0d132e;
-      color: var(--text);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
-    }
-    dialog::backdrop {
-      background: rgba(4, 6, 16, 0.8);
-      backdrop-filter: blur(6px);
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-block-end: 0.65rem;
-    }
-    .modal-title {
-      margin: 0;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-style: italic;
-      font-weight: 900;
-      font-size: 1.55rem;
-      letter-spacing: 0.04em;
-    }
-    .close-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 0.3rem 0.65rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-    .mod-notice {
-      margin: 0 0 0.85rem;
-      padding: 0.52rem 0.7rem;
-      border-radius: 8px;
-      background: rgba(255, 184, 0, 0.1);
-      border: 1px solid rgba(255, 184, 0, 0.38);
-      color: #fde68a;
-      font-size: 0.76rem;
-      line-height: 1.4;
-    }
-    .game-form {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-    .field label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--cyan);
-      text-transform: uppercase;
-    }
-    .field input {
-      inline-size: 100%;
-      padding: 0.62rem 0.78rem;
-      border-radius: 8px;
-      border: 1px solid rgba(44, 232, 255, 0.38);
-      background: rgba(7, 10, 23, 0.86);
-      color: #ffffff;
-      font: inherit;
-      font-size: 0.9rem;
-      outline: none;
-    }
-    .field input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(44, 232, 255, 0.2);
-    }
-    .preview-box {
-      aspect-ratio: 16 / 9;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(7, 10, 23, 0.7);
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-    .preview-box img {
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .form-err {
-      margin: 0;
-      font-size: 0.78rem;
-      color: var(--magenta);
-    }
-    .form-ok {
-      margin: 0;
-      font-size: 0.8rem;
-      color: var(--lime);
-      line-height: 1.4;
-    }
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      justify-content: flex-end;
-      margin-block-start: 0.2rem;
-    }
-    footer {
-      margin-block-start: 0.6rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: rgba(159, 176, 216, 0.68);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-    }
-    .admin-link {
-      color: rgba(44, 232, 255, 0.72);
-      text-decoration: none;
-    }
-    .admin-link:hover {
-      color: var(--cyan);
-      text-decoration: underline;
-    }
-    .visit-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.18rem 0.58rem;
-      border-radius: 999px;
-      background: rgba(44, 232, 255, 0.1);
-      border: 1px solid rgba(44, 232, 255, 0.32);
-      color: var(--cyan);
-      font-weight: 700;
-    }
-    .visit-pill[hidden] {
-      display: none;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <header class="top-bar">
-      <div>
-        <p class="kicker">PORTAL WEB GAME INTERAKTIF</p>
-        <h1>KLIKDANMAIN<span>.ONLINE</span></h1>
-        <p class="sub">Main langsung dari browser — ringan, gratis, dan bisa mabar bareng teman.</p>
-      </div>
-      <button type="button" id="top-add-btn" class="cta cta-outline">+ TAMBAHKAN GAME</button>
-    </header>
-
-    <section id="game-grid" class="game-grid" aria-label="Daftar game">
-      <!-- Populated from games.json -->
-    </section>
-
-    <footer>
-      <span>KLIKDANMAIN.ONLINE · PLAY INSTANTLY IN YOUR BROWSER</span>
-      <span id="visit-counter" class="visit-pill" hidden aria-live="polite"></span>
-      <a class="admin-link" href="https://github.com/redhomarizky/redhomarizky.github.io/issues?q=is%3Aopen" target="_blank" rel="noopener noreferrer">MODERATION QUEUE (ADMIN)</a>
-    </footer>
-  </main>
-
-  <dialog id="add-game-dialog" aria-labelledby="add-game-title">
-    <div class="modal-head">
-      <h2 id="add-game-title" class="modal-title">TAMBAHKAN GAME-MU DI SINI</h2>
-      <button type="button" id="close-modal-btn" class="close-btn">TUTUP</button>
-    </div>
-
-    <p class="mod-notice">
-      Semua game yang diajukan <strong>harus disetujui Admin</strong> terlebih dahulu sebelum tampil di halaman utama (anti spam).
-    </p>
-
-    <form id="add-game-form" class="game-form" novalidate>
-      <div class="field">
-        <label for="game-title-input">Judul Game</label>
-        <input id="game-title-input" type="text" maxlength="60" placeholder="Contoh: Tebak Lagu K-Pop" required>
-      </div>
-
-      <div class="field">
-        <label for="game-url-input">Link Game</label>
-        <input id="game-url-input" type="url" placeholder="https://klikdanmain.online/namagame atau https://..." required>
-      </div>
-
-      <div class="field">
-        <label for="game-img-input">Link Gambar Tampilan (16:9)</label>
-        <input id="game-img-input" type="url" placeholder="https://.../thumbnail.jpg" required>
-      </div>
-
-      <div id="img-preview-box" class="preview-box">
-        <span>Preview gambar tampilan (16:9)</span>
-      </div>
-
-      <p id="form-error" class="form-err" hidden></p>
-      <p id="form-ok" class="form-ok" hidden></p>
-
-      <div class="form-actions">
-        <button type="submit" class="cta">AJUKAN UNTUK APPROVAL ADMIN &rsaquo;</button>
-      </div>
-    </form>
-  </dialog>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d0f19">
+  <title>KlikdanMain — Main game langsung di browser</title>
+  <meta name="description" content="Pilih game web seru dari kreator Indonesia. Mainkan Nyelip!, Muterin Jakarta, Tarkam, dan game ramah anak langsung dari browser HP atau laptop.">
+  <link rel="canonical" href="https://klikdanmain.online/">
+  <meta property="og:title" content="KlikdanMain — Game web pilihan Indonesia">
+  <meta property="og:description" content="Temukan game baru, simpan favoritmu, dan main langsung di browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klikdanmain.online/">
+  <meta property="og:image" content="https://klikdanmain.online/assets/logo/ikon-512.png">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/ikon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ikon-32.png">
+  <link rel="apple-touch-icon" href="assets/logo/ikon-180.png">
   <script>
-    const FALLBACK_GAMES = [
-      {
-        id: 'ayokonser',
-        title: 'ARMY STAGE LIVE — AYO KONSER!',
-        url: '/ayokonser/',
-        image: './assets/ayokonser-motion.svg',
-        badge: 'LIVE · MULTIPLAYER'
-      }
-    ];
-
-    const grid = document.getElementById('game-grid');
-    const dialog = document.getElementById('add-game-dialog');
-    const form = document.getElementById('add-game-form');
-    const titleInput = document.getElementById('game-title-input');
-    const urlInput = document.getElementById('game-url-input');
-    const imgInput = document.getElementById('game-img-input');
-    const previewBox = document.getElementById('img-preview-box');
-    const formError = document.getElementById('form-error');
-    const formOk = document.getElementById('form-ok');
-
-    function normalizeGameUrl(raw) {
-      const val = (raw || '').trim();
-      if (!val) return '';
-      if (val.startsWith('/')) return val;
-      if (/^https?:\/\//i.test(val)) return val;
-      return `https://${val}`;
-    }
-
-    function updatePreview(src) {
-      if (!src) {
-        previewBox.innerHTML = '<span>Preview gambar tampilan (16:9)</span>';
-        return;
-      }
-      previewBox.innerHTML = '';
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = 'Preview game';
-      img.onerror = () => {
-        previewBox.innerHTML = '<span>Gambar tidak bisa dimuat — pastikan link gambar publik (https://)</span>';
-      };
-      previewBox.appendChild(img);
-    }
-
-    function renderGrid(games) {
-      grid.innerHTML = '';
-      games.forEach((g) => {
-        const card = document.createElement('a');
-        card.className = 'game-card';
-        card.href = g.url;
-        if (/^https?:\/\//i.test(g.url) && !g.url.includes('klikdanmain.online')) {
-          card.target = '_blank';
-          card.rel = 'noopener noreferrer';
-        }
-
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'card-thumb-wrap';
-        if (g.image) {
-          const img = document.createElement('img');
-          img.className = 'card-thumb';
-          img.src = g.image;
-          img.alt = g.title;
-          thumbWrap.appendChild(img);
-        }
-
-        const body = document.createElement('div');
-        body.className = 'card-body';
-
-        const badge = document.createElement('span');
-        badge.className = `badge ${g.id === 'ayokonser' ? '' : 'badge-verified'}`;
-        badge.textContent = g.badge || 'VERIFIED';
-
-        const h2 = document.createElement('h2');
-        h2.className = 'game-title';
-        h2.textContent = g.title;
-
-        const urlHint = document.createElement('p');
-        urlHint.className = 'game-url-hint';
-        urlHint.textContent = g.url;
-
-        const foot = document.createElement('div');
-        foot.className = 'card-foot';
-        const cta = document.createElement('span');
-        cta.className = 'cta';
-        cta.textContent = 'MAIN SEKARANG ›';
-        foot.appendChild(cta);
-
-        body.append(badge, h2, urlHint, foot);
-        card.append(thumbWrap, body);
-        grid.appendChild(card);
-      });
-
-      const addCard = document.createElement('button');
-      addCard.type = 'button';
-      addCard.className = 'game-card add-slot-card';
-      addCard.innerHTML = `
-        <span class="add-plus" aria-hidden="true">+</span>
-        <h2 class="game-title">TAMBAHKAN GAME-MU DI SINI</h2>
-        <p class="add-slot-desc">Isi judul, link game, dan gambar tampilannya. Tayang setelah disetujui Admin.</p>
-      `;
-      addCard.addEventListener('click', openModal);
-      grid.appendChild(addCard);
-    }
-
-    async function loadApprovedGames() {
-      try {
-        const res = await fetch(`./games.json?v=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('Failed to load games.json');
-        const list = await res.json();
-        renderGrid(Array.isArray(list) && list.length ? list : FALLBACK_GAMES);
-      } catch {
-        renderGrid(FALLBACK_GAMES);
-      }
-    }
-
-    function openModal() {
-      form.reset();
-      formError.hidden = true;
-      formOk.hidden = true;
-      updatePreview('');
-      dialog.showModal();
-      titleInput.focus();
-    }
-
-    document.getElementById('top-add-btn').addEventListener('click', openModal);
-    document.getElementById('close-modal-btn').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-    imgInput.addEventListener('input', () => updatePreview(imgInput.value.trim()));
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      formError.hidden = true;
-      formOk.hidden = true;
-
-      const title = titleInput.value.trim();
-      const url = normalizeGameUrl(urlInput.value);
-      const image = imgInput.value.trim();
-
-      if (!title) {
-        formError.textContent = 'Judul game wajib diisi.';
-        formError.hidden = false;
-        return;
-      }
-      if (!url || !/^(https?:\/\/|\/)/i.test(url)) {
-        formError.textContent = 'Link game harus diawali https:// atau /namagame.';
-        formError.hidden = false;
-        return;
-      }
-      if (!image || !/^https?:\/\//i.test(image)) {
-        formError.textContent = 'Link gambar tampilan wajib berupa URL https:// yang valid.';
-        formError.hidden = false;
-        return;
-      }
-
-      const issueTitle = encodeURIComponent(`[PENGAJUAN GAME] ${title}`);
-      const issueBody = encodeURIComponent(
-        `Judul: ${title}\nLink: ${url}\nGambar: ${image}\n\n---\nAdmin: pasang label \`approved\` atau balas \`/approve\` untuk menayangkan game ini ke klikdanmain.online.`
-      );
-      const submitUrl = `https://github.com/redhomarizky/redhomarizky.github.io/issues/new?title=${issueTitle}&body=${issueBody}`;
-      window.open(submitUrl, '_blank', 'noopener,noreferrer');
-
-      formOk.textContent = 'Halaman pengajuan dibuka! Klik "Submit new issue" — game akan otomatis tayang di klikdanmain.online setelah di-approve oleh Admin.';
-      formOk.hidden = false;
-    });
-
-    loadApprovedGames();
+    try {
+      const child = location.hash === '#anak';
+      const stored = localStorage.getItem(child ? 'kdm.theme.child' : 'kdm.theme');
+      document.documentElement.dataset.theme = stored || (child ? 'light' : 'dark');
+    } catch {}
   </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/sampul-nyelip.webp" fetchpriority="high">
+  <script src="app.js" defer></script>
+</head>
+<body class="arena">
+  <a class="skip" href="#katalog">Ke daftar game</a>
+  <header class="top">
+    <div class="wrap head">
+      <button class="logo" aria-label="KlikdanMain, beranda" data-page="home">
+        <img class="on-dark" src="assets/logo/logo-latar-gelap.svg" width="430" height="80" alt="KlikdanMain">
+        <img class="on-light" src="assets/logo/logo-latar-terang.svg" width="430" height="80" alt="KlikdanMain">
+      </button>
+      <nav class="primary" aria-label="Halaman">
+        <button data-page="home" aria-label="Beranda" aria-current="page"><i data-icon="home"></i>Beranda</button>
+        <button data-page="heart" aria-label="Favorit"><i data-icon="heart"></i>Favorit</button>
+        <button data-page="history" aria-label="Riwayat"><i data-icon="history"></i>Riwayat</button>
+      </nav>
+      <div class="search" role="search">
+        <i data-icon="search"></i>
+        <input type="search" id="search" placeholder="Cari game..." aria-label="Cari game" autocomplete="off" maxlength="100">
+        <kbd>/</kbd>
+        <button id="clear" class="i-btn" aria-label="Hapus pencarian" hidden><i data-icon="close"></i></button>
+      </div>
+      <button id="audience" class="audience"><i data-icon="relax"></i>Game Anak</button>
+      <button class="i-btn random-btn" id="random" aria-label="Pilih game acak" title="Pilih game acak"><i data-icon="shuffle"></i></button>
+      <button class="i-btn theme" id="theme" aria-label="Pakai tema terang"><i data-icon="sun"></i></button>
+      <button class="add" data-add aria-label="Ajukan Game"><i data-icon="plus"></i><span>Ajukan Game</span></button>
+    </div>
+  </header>
+  <main class="wrap" id="katalog" tabindex="-1">
+    <h1 class="sr-only">KlikdanMain, game web pilihan Indonesia</h1>
+    <section id="highlights" aria-label="Game pilihan" aria-roledescription="karosel"></section>
+    <section id="recent-strip" class="recent-strip" aria-labelledby="recent-strip-heading" hidden>
+      <div class="line">
+        <h2 id="recent-strip-heading"><i data-icon="history"></i>Terakhir Dimainkan</h2>
+        <button class="see-all" data-page="history">Lihat semua</button>
+      </div>
+      <div id="recent-cards" class="rail"></div>
+    </section>
+    <section class="library" aria-labelledby="list-heading">
+      <div class="line">
+        <h2 id="list-heading">Jelajahi Game</h2>
+        <label class="sort">
+          <i data-icon="sort"></i>
+          <select aria-label="Urutan game" id="order">
+            <option value="pilihan">Rekomendasi</option>
+            <option value="az">Nama A–Z</option>
+            <option value="za">Nama Z–A</option>
+          </select>
+          <i data-icon="down"></i>
+        </label>
+      </div>
+      <nav class="filters" aria-label="Kategori game"></nav>
+      <div role="status" id="results" class="sr-only"></div>
+      <div id="games" class="cards"></div>
+      <noscript>Aktifkan JavaScript untuk membuka katalog game.</noscript>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <span>KlikdanMain.online</span>
+    <span id="visit-counter" hidden aria-live="polite"></span>
+    <button data-about>Tentang</button>
+    <button data-add>Ajukan Game</button>
+    <a href="https://github.com/redhomarizky/redhomarizky.github.io/issues?q=is%3Aopen" target="_blank" rel="noopener noreferrer">Moderasi</a>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Menu cepat HP">
+    <button data-page="home" aria-current="page"><i data-icon="home"></i><span>Beranda</span></button>
+    <button id="mob-search" aria-label="Cari game"><i data-icon="search"></i><span>Cari</span></button>
+    <button id="mob-random" class="rand-tab" aria-label="Pilih game acak"><i data-icon="shuffle"></i><span>Acak</span></button>
+    <button data-page="heart"><i data-icon="heart"></i><span>Favorit</span></button>
+    <button data-page="history"><i data-icon="history"></i><span>Riwayat</span></button>
+  </nav>
+
+  <dialog id="suggestions" aria-labelledby="suggestion-heading"></dialog>
+  <dialog id="popup" aria-labelledby="popup-title"></dialog>
+  <dialog id="submission" class="submission" aria-labelledby="add-title">
+    <div class="inside">
+      <button data-close class="i-btn close" aria-label="Tutup"><i data-icon="close"></i></button>
+      <h2 id="add-title">Ajukan Game</h2>
+      <p>Tampilkan game buatanmu di KlikdanMain. Admin akan memeriksa setiap pengajuan sebelum game ditayangkan.</p>
+      <form id="propose">
+        <label>Judul game<input name="judul" placeholder="Nama game" required maxlength="60" autocomplete="off"></label>
+        <label>Tautan game<input name="url" inputmode="url" placeholder="https://..." required maxlength="500" spellcheck="false"></label>
+        <label>Gambar sampul (16:9)<input name="image" type="url" placeholder="https://..." maxlength="500" required spellcheck="false"></label>
+        <p id="form-error" role="alert" hidden></p>
+        <button class="play" type="submit">Pratinjau Pengajuan</button>
+      </form>
+      <article id="draft" hidden>
+        <div class="preview"><img alt="Pratinjau sampul" referrerpolicy="no-referrer"></div>
+        <h3></h3>
+        <p class="address"></p>
+        <p>Langkah terakhir dilakukan di GitHub. Masuk dan kirim formulir di sana untuk membuat pengajuan publik.</p>
+        <a class="play" id="github" target="_blank" rel="noopener noreferrer">Lanjut ke GitHub</a>
+        <button data-edit>Edit Pengajuan</button>
+      </article>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- Salinan untuk file lokal dan saat permintaan games.json gagal. -->
+  <script id="local-catalog" type="application/json">[{"id":"nyelip","title":"Nyelip!","url":"https://insyntive.com/tbsimatupang/","image":"./assets/nyelip.webp","badge":"Simulasi","category":"Simulasi","tag":"Motor","multiplayer":true,"developer":"INSYNTIVE","keywords":"macet kota jakarta bandung medan surabaya ojek","description":"Selap-selip di tengah kemacetan kota. Bisa sampai tujuan tanpa nyenggol mobil?","routes":[{"city":"Jakarta","road":"TB Simatupang","url":"https://insyntive.com/tbsimatupang/"},{"city":"Bandung","road":"Kopo","url":"https://insyntive.com/kopo/"},{"city":"Surabaya","road":"Tunjungan","url":"https://insyntive.com/surabaya/"},{"city":"Medan","road":"Binjai","url":"https://insyntive.com/medan/"}],"audience":"umum","viral":true},{"id":"muterin","title":"Muterin Jakarta","url":"https://muterinjakarta.online/","image":"./assets/muterin.webp","badge":"Simulasi","category":"Simulasi","tag":"Dunia Terbuka","multiplayer":true,"developer":"Risang Pradipta","keywords":"mobil motor bajaj ojol bus keliling","description":"Pilih kendaraanmu, kelilingi jalanan Jakarta, lalu cari penumpang bareng teman.","audience":"umum","viral":true},{"id":"tarkam","title":"Tarkam","url":"https://tarkam.awtian.com/","image":"./assets/tarkam.webp","badge":"Olahraga","category":"Olahraga","tag":"Sepak Bola","multiplayer":true,"developer":"Awtian","keywords":"kampung bola sepak sepakbola futsal","description":"Gawang dari sandal, bola dari plastik. Cetak gol di gang kampung sebelum angkot lewat!","audience":"umum"},{"id":"tofu","title":"Zangeki Tofu","url":"https://zangeki-tofu.kumao.app/","image":"./assets/tofu.webp","category":"Aksi","tag":"Refleks","developer":"Kumao","keywords":"jepang tahu koki pisau viral","description":"Geser tahu menjauhi tebasan pisau sang koki. Perhatikan arah serangan dan cari celah berikutnya.","audience":"umum","viral":true},{"id":"downwild","title":"Downwild","url":"https://downwild.pages.dev/","image":"./assets/downwild.webp","badge":"Balapan","category":"Balapan","tag":"Sepeda","multiplayer":true,"developer":"Iqbal Surya","keywords":"gunung mtb downhill olahraga","description":"Pilih satu dari tiga gunung dan cari jalur tercepat menuju kaki gunung.","audience":"umum"},{"id":"dango","title":"Dango! Mini 4WD","url":"https://dango4wd.com/","image":"./assets/dango.webp","badge":"Balapan","category":"Balapan","tag":"Mini 4WD","developer":"Made Dandy","keywords":"mobil rakit sirkuit tamiya","description":"Rakit mobil mini, atur komponennya, lalu uji kecepatannya di lintasan pilihanmu.","audience":"umum"},{"id":"hajatan","title":"Pawang Hajatan","url":"https://pawang-hajatan.online/","image":"./assets/hajatan.webp","category":"Simulasi","tag":"Pernikahan","developer":"Pawang Hajatan","keywords":"wedding organizer nikah pesta viral","description":"Kelola bisnis pernikahan, pilih vendor, dan pastikan resepsi berjalan sesuai anggaran.","audience":"umum","viral":true},{"id":"angkot","title":"Mang Angkot: Nusantara","url":"https://mangangkot.com/","image":"./assets/angkot.webp","category":"Simulasi","tag":"Angkot","developer":"Mang Angkot","keywords":"supir sopir angkot bogor bandung","description":"Pilih rute di Bogor atau Bandung, cari penumpang, dan kejar setoran sebelum hari berakhir.","audience":"umum"},{"id":"beyplay","title":"BeyPlay","url":"https://beyplay-tau.vercel.app/","image":"./assets/beyplay.webp","badge":"Aksi","category":"Aksi","tag":"Adu Gasing","multiplayer":true,"keywords":"duel turnamen putar","description":"Bidik arah lemparan, atur tenaga, dan pertahankan putaran gasingmu di arena.","audience":"umum"},{"id":"ayokonser","title":"ARMY STAGE LIVE — AYO KONSER!","displayTitle":"Ayo Konser!","url":"/ayokonser/","image":"./assets/ayokonser.webp","badge":"LIVE · MULTIPLAYER","category":"Santai","tag":"Musik","multiplayer":true,"developer":"KlikdanMain","keywords":"army stage live k-pop panggung","description":"Nyalakan lightstick virtual dan ramaikan konser interaktif bersama teman-temanmu.","audience":"umum"},{"id":"drone","title":"Drone Brawl","url":"https://dronebrawl.nurasyrof.com/","image":"./assets/drone.webp","badge":"Aksi","category":"Aksi","tag":"Pertarungan","multiplayer":true,"developer":"Nurasyrof","keywords":"terbang drone duel","description":"Pilih satu dari lima drone dan adu kelincahan melawan pemain lain di udara.","audience":"umum"},{"id":"narrow","title":"Narrow Line","url":"https://narrowline.yawny.online/","image":"./assets/narrow.webp","badge":"Balapan","category":"Balapan","tag":"Sepeda","developer":"Yawny","keywords":"downhill semarang gang olahraga","description":"Pacu sepeda melewati tangga, teras, dan gang sempit di lereng perbukitan.","audience":"umum"},{"id":"ayogerak","title":"AYO GERAK! — BILLBOT KIDS","displayTitle":"Ayo Gerak!","url":"/ayogerak/","image":"./assets/ayogerak.webp","badge":"ANAK · KAMERA GERAK","category":"Gerak","tag":"Menari","developer":"BillBot Kids","keywords":"menari senam kamera billy musik","description":"Ikuti gerakan tari bersama BillBot Kids. Mode pelacakan gerak memerlukan izin kamera di halaman game.","audience":"anak"},{"id":"ngopik","title":"NGOPIK Rally","url":"https://ngopikrally.pages.dev/","image":"./assets/ngopik.webp","badge":"Olahraga","category":"Olahraga","tag":"Pickleball","keywords":"raket olahraga bola","description":"Jaga reli tetap hidup dan cari celah untuk mengirim bola melewati lawan.","audience":"umum"},{"id":"rem","title":"Rem Blong","url":"https://rem-blong.pages.dev/","image":"./assets/rem.webp","badge":"Balapan","category":"Balapan","tag":"Sepeda","keywords":"lembang downhill cikole bandung mtb olahraga","description":"Kendalikan sepeda di jalur turunan, dari hutan Cikole hingga jalan raya Lembang.","audience":"umum"},{"id":"meong","title":"Warung Meong","url":"https://ayomain.arktik.id/main/warung-meong","image":"./assets/meong.webp","category":"Simulasi","tag":"Memasak","developer":"Tim Ayo Main","keywords":"kucing koki pesanan makanan","description":"Jadi koki kucing, siapkan pesanan, lalu layani pelanggan sebelum mereka pulang.","audience":"anak"},{"id":"tambang","title":"Tarik Tambang Matematika","url":"https://mindblown.ai/id/games/tarik-tambang-matematika","image":"./assets/tambang.webp","category":"Belajar","tag":"Berhitung","developer":"Mindblown","keywords":"hitung angka kelas sd teman dua pemain","description":"Jawab soal hitung untuk menarik tali. Tantang teman di satu layar atau bermain melawan komputer.","audience":"anak","multiplayer":true},{"id":"wortel","title":"Coding for Carrots","url":"https://doodles.google/doodle/celebrating-50-years-of-kids-coding/","image":"./assets/wortel.webp","category":"Belajar","tag":"Logika","developer":"Google Doodles","keywords":"kelinci wortel pemrograman logika","description":"Susun perintah agar kelinci menemukan semua wortel. Tekan tombol main pada halaman Doodle untuk mulai.","audience":"anak"},{"id":"lebah","title":"Lebah Hari Bumi","url":"https://doodles.google/doodle/earth-day-2020/","image":"./assets/lebah.webp","category":"Belajar","tag":"Alam","developer":"Google Doodles","keywords":"earth day 2020 bunga penyerbukan lebah","description":"Terbang dari bunga ke bunga dan bantu penyerbukan. Mulai lewat tombol main di halaman Doodle.","audience":"anak"},{"id":"taman","title":"Taman Ceria","url":"https://ayomain.arktik.id/main/taman-ceria","image":"./assets/taman.webp","category":"Belajar","tag":"Warna & Bentuk","developer":"Tim Ayo Main","keywords":"balon hewan angka warna bentuk","description":"Pecahkan balon warna-warni, kenali hewan, dan cocokkan bentuk sambil berhitung.","audience":"anak"}]</script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
     import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
@@ -612,7 +145,7 @@
 
       const showVisits = (count) => {
         if (!visitEl || typeof count !== 'number' || count < 1) return;
-        visitEl.textContent = `${count.toLocaleString('id-ID')} KUNJUNGAN`;
+        visitEl.textContent = `${count.toLocaleString('id-ID')} kunjungan`;
         visitEl.hidden = false;
       };
 
